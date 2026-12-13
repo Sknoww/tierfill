@@ -34,6 +34,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 import { CLASSES, IGNORED } from './item-classes.mjs';
+
+const unparked = (classes) => classes.filter((c) => !c.parked);
 import { MIN_ROWS, previousRowCounts } from './scrape-poe2db.mjs';
 import { categoryOptions } from './capture-ggg.mjs';
 import { REPOE_DIR, buildLadders, crossCheck, fetchedAt } from './repoe.mjs';
@@ -96,7 +98,7 @@ export function runGates({ snap, prev, classes = CLASSES, ignored = IGNORED, scr
   if (!scrape) errors.push('No PoE2DB scrape found (tools/data-sources/poe2db-mods.json). Run node tools/refresh.mjs.');
   else {
     const rows = previousRowCounts(scrape);
-    for (const c of classes) {
+    for (const c of unparked(classes)) {
       for (const slug of c.pages) {
         const n = rows.get(slug);
         if (n == null) errors.push(`PoE2DB page ${slug} (${c.token}) is in item-classes.json but not in the scrape. Re-run node tools/refresh.mjs.`);
@@ -139,18 +141,20 @@ export function runGates({ snap, prev, classes = CLASSES, ignored = IGNORED, scr
     }
     // 5. vanished item types
     const nowTokens = tokensOf(snap);
-    for (const t of tokensOf(prev)) if (!nowTokens.has(t)) errors.push(`Item type "${t}" had tier data before and has none now.`);
+    const parked = new Set(classes.filter((c) => c.parked).map((c) => c.token));
+    for (const t of tokensOf(prev)) if (!nowTokens.has(t) && !parked.has(t)) errors.push(`Item type "${t}" had tier data before and has none now.`);
   }
 
   // 6. RePoE and PoE2DB agree on which item classes have mods at all
-  if (repoe && scrape) errors.push(...crossCheck({ scrape, repoe, classes }).gate);
+  if (repoe && scrape) errors.push(...crossCheck({ scrape, repoe, classes: unparked(classes) }).gate);
   return errors;
 }
 
 // ── report ─────────────────────────────────────────────────────────────────────
 export function buildReport({ snap, prev, gggStats, gggPrev, classes = CLASSES, scrape, repoe }) {
   const r = { addedStats: [], removedStats: [], moved: [], ladders: [], order: [], unjoined: [], gggAdded: [], weaponT1: [], repoe: null };
-  if (repoe && scrape) r.repoe = crossCheck({ scrape, repoe, classes });
+  if (repoe && scrape) r.repoe = crossCheck({ scrape, repoe, classes: unparked(classes) });
+  r.parked = classes.filter((c) => c.parked).map((c) => `${c.token}: ${c.parked}`);
   const now = byDisplayType(snap);
   const before = prev ? byDisplayType(prev) : new Map();
 
@@ -230,6 +234,7 @@ export function renderMarkdown({ errors, report: r, prevLabel, repoeLabel = 'not
     '',
   );
   list('Hard gate failures', errors, 'None. All gates passed.');
+  list('Parked item classes (no tier data shipped)', r.parked || [], 'None.');
   list('Stats added', r.addedStats, 'None.');
   list('Stats removed', r.removedStats, 'None.');
   list('Stats whose item types or families changed', r.moved, 'None.');
@@ -299,7 +304,7 @@ async function main() {
   };
   const mods = await readJson(join(REPOE_DIR, 'mods.json'));
   const baseItems = await readJson(join(REPOE_DIR, 'base_items.json'));
-  if (mods && baseItems) inputs.repoe = buildLadders({ mods, baseItems });
+  if (mods && baseItems) inputs.repoe = buildLadders({ mods, baseItems, classes: unparked(CLASSES) });
   const repoeLabel = inputs.repoe ? await fetchedAt() : 'not fetched';
   const errors = runGates(inputs);
   const report = buildReport(inputs);

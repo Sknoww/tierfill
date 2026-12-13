@@ -104,9 +104,16 @@ RePoE mods.json + base_items.json -> tools/repoe.mjs -> data-sources/repoe/ â”€â
 - **Item classes:** `tools/item-classes.json` maps each class's GGG trade category to its
   snapshot token, PoE2DB pages, RePoE `item_class`(es) and hand class. A new class on patch day is one entry
   there; `check-data` fails on any GGG category that is neither mapped nor `ignored`.
-  A class page can list a sibling class's mods (the Mana Flask page shows the life-flask-only
-  minion recovery mod), so flask classes set `spawnTags` and the scraper drops rows whose
-  PoE2DB spawn tags exclude them. A PoE2DB mod whose second stat has no text (`[3,6]`) is a hybrid.
+  A class page can list mods that can't roll on it (the Mana Flask page shows the life-flask-only
+  minion recovery mod; since 1.0 every page shows the wand/staff Shock, Freeze and Flammability
+  tiers), so every class sets `spawnTags` (its bases' tags, from RePoE) and the scraper drops a row
+  whose PoE2DB spawn tags are all base tags and none of them the class's. A row that also names a
+  mechanic tag no base carries (`breach_desecration`, `genesis_tree_*`) is kept.
+  A PoE2DB mod whose second stat has no text (`[3,6]`) is a hybrid.
+- **Parked classes:** a class with a `parked` reason stays mapped to its GGG category but ships no
+  tier data: the scraper skips its pages and `check-data` skips its page, vanish and RePoE checks
+  and lists it in `patch-diff.md`. Shields are parked since 1.0 split them into Tower Shields,
+  Crest Shields and Targes, which PoE2DB had no mod tables for at launch.
 - **Same-level tiers:** two mods with one stat at one level (Kurgal and Ulaman Abyss mods) are
   one tier spanning both rolls, in the snapshot and in the RePoE cross-check.
 - **Checks:** `check-data` fails on missing pages, unmapped categories, unknown tokens, a

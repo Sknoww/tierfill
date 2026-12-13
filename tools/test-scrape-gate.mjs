@@ -45,7 +45,13 @@ let rows = extractRows(page(
   { str: `${v(41, 45)}% increased Recovery rate`, spawn_no: ['life_flask', 'mana_flask', 'default'] },
 ), report, new Set(['mana_flask']));
 check('off-class row dropped, default and shared rows kept', rows.length === 2 && report.offClass.length === 1 && !rows.some((r) => /minions/.test(r.key)));
-check('no spawnTags → no filter', extractRows(page({ str: `Grants ${v(51, 56)}% of Life Recovery to Minions`, spawn_no: ['life_flask'] }), { parked: [] }).length === 1);
+report = { parked: [] };
+rows = extractRows(page(
+  { str: `${v(51, 60)}% increased chance to Shock`, spawn_no: ['no_lightning_spell_mods', 'wand', 'staff', 'default'] },
+  { str: `${v(5, 10)}% increased Spell Damage`, spawn_no: ['belt', 'genesis_tree_caster', 'default'] },
+), report, new Set(['ring']), new Set(['ring', 'belt', 'wand', 'staff', 'no_lightning_spell_mods']));
+check('1.0 wand/staff row on a ring page dropped, mechanic-tag row kept', rows.length === 1 && /spell damage/.test(rows[0].key) && report.offClass.length === 1);
+check('no spawnTags → no filter',extractRows(page({ str: `Grants ${v(51, 56)}% of Life Recovery to Minions`, spawn_no: ['life_flask'] }), { parked: [] }).length === 1);
 report = { parked: [] };
 rows = extractRows(page({ str: `Minions have ${v(4, 8)}% increased maximum Life<br><span class=\"secondary\">minion area of effect +% [3,6]</span>` }), report);
 check('untranslated second stat parks a hybrid', rows.length === 0 && report.parked.length === 1);

@@ -1,5 +1,5 @@
 {
-  "_note": "Single source for every item class TierFill covers: its GGG trade category (from /api/trade2/data/filters, type_filters → category), the token used in snapshot `types`, the PoE2DB page slug(s) the scraper reads, the RePoE base_items item_class(es) tools/repoe.mjs cross-checks against, its hand class, and optionally `spawnTags`: the spawn tags its bases carry, so the scraper drops a sibling class's rows that its PoE2DB page also lists. tools/scrape-poe2db.mjs and tools/build-data.mjs read this; tools/check-data.mjs fails if a GGG category is neither here nor in `ignored`. Order here is the order of `types` arrays. To add a class: one entry here, then re-run tools/refresh.mjs.",
+  "_note": "Single source for every item class TierFill covers: its GGG trade category (from /api/trade2/data/filters, type_filters → category), the token used in snapshot `types`, the PoE2DB page slug(s) the scraper reads, the RePoE base_items item_class(es) tools/repoe.mjs cross-checks against, its hand class, and `spawnTags`: the PoE2DB spawn tags its bases carry (derived from RePoE base_items), so the scraper drops rows a page lists that can't roll on the class, such as a sibling class's mods or, since 1.0, the wand/staff ailment-chance tiers PoE2DB shows on every page. tools/scrape-poe2db.mjs and tools/build-data.mjs read this; tools/check-data.mjs fails if a GGG category is neither here nor in `ignored`. Order here is the order of `types` arrays. `parked` (a reason) keeps a class mapped to its GGG category but skips its pages and its RePoE cross-check, so it ships with no tier data until its source is back. To add a class: one entry here, then re-run tools/refresh.mjs.",
   "classes": [
     {
       "token": "claw",
@@ -12,6 +12,11 @@
       ],
       "repoe": [
         "Claw"
+      ],
+      "spawnTags": [
+        "claw",
+        "one_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -25,6 +30,11 @@
       ],
       "repoe": [
         "Dagger"
+      ],
+      "spawnTags": [
+        "dagger",
+        "one_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -38,6 +48,11 @@
       ],
       "repoe": [
         "One Hand Sword"
+      ],
+      "spawnTags": [
+        "one_hand_weapon",
+        "sword",
+        "weapon"
       ]
     },
     {
@@ -51,6 +66,11 @@
       ],
       "repoe": [
         "One Hand Axe"
+      ],
+      "spawnTags": [
+        "axe",
+        "one_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -64,6 +84,11 @@
       ],
       "repoe": [
         "One Hand Mace"
+      ],
+      "spawnTags": [
+        "mace",
+        "one_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -77,6 +102,11 @@
       ],
       "repoe": [
         "Spear"
+      ],
+      "spawnTags": [
+        "one_hand_weapon",
+        "spear",
+        "weapon"
       ]
     },
     {
@@ -90,6 +120,11 @@
       ],
       "repoe": [
         "Flail"
+      ],
+      "spawnTags": [
+        "flail",
+        "one_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -103,6 +138,10 @@
       ],
       "repoe": [
         "Sceptre"
+      ],
+      "spawnTags": [
+        "physical_implicit_skill",
+        "sceptre"
       ]
     },
     {
@@ -116,6 +155,16 @@
       ],
       "repoe": [
         "Wand"
+      ],
+      "spawnTags": [
+        "chaos_implicit_skill",
+        "no_chaos_spell_mods",
+        "no_cold_spell_mods",
+        "no_fire_spell_mods",
+        "no_lightning_spell_mods",
+        "no_physical_spell_mods",
+        "physical_implicit_skill",
+        "wand"
       ]
     },
     {
@@ -129,6 +178,11 @@
       ],
       "repoe": [
         "Two Hand Sword"
+      ],
+      "spawnTags": [
+        "sword",
+        "two_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -142,6 +196,11 @@
       ],
       "repoe": [
         "Two Hand Axe"
+      ],
+      "spawnTags": [
+        "axe",
+        "two_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -155,6 +214,11 @@
       ],
       "repoe": [
         "Two Hand Mace"
+      ],
+      "spawnTags": [
+        "mace",
+        "two_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -168,6 +232,11 @@
       ],
       "repoe": [
         "Warstaff"
+      ],
+      "spawnTags": [
+        "two_hand_weapon",
+        "warstaff",
+        "weapon"
       ]
     },
     {
@@ -181,6 +250,11 @@
       ],
       "repoe": [
         "Talisman"
+      ],
+      "spawnTags": [
+        "talisman",
+        "two_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -194,6 +268,16 @@
       ],
       "repoe": [
         "Staff"
+      ],
+      "spawnTags": [
+        "chaos_implicit_skill",
+        "no_chaos_spell_mods",
+        "no_cold_spell_mods",
+        "no_fire_spell_mods",
+        "no_lightning_spell_mods",
+        "no_physical_spell_mods",
+        "physical_implicit_skill",
+        "staff"
       ]
     },
     {
@@ -207,6 +291,12 @@
       ],
       "repoe": [
         "Bow"
+      ],
+      "spawnTags": [
+        "bow",
+        "ranged",
+        "two_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -220,6 +310,13 @@
       ],
       "repoe": [
         "Crossbow"
+      ],
+      "spawnTags": [
+        "cannon",
+        "crossbow",
+        "ranged",
+        "two_hand_weapon",
+        "weapon"
       ]
     },
     {
@@ -232,6 +329,9 @@
       ],
       "repoe": [
         "Quiver"
+      ],
+      "spawnTags": [
+        "quiver"
       ]
     },
     {
@@ -244,6 +344,11 @@
       ],
       "repoe": [
         "Focus"
+      ],
+      "spawnTags": [
+        "armour",
+        "focus",
+        "int_armour"
       ]
     },
     {
@@ -252,11 +357,9 @@
       "text": "Shield",
       "kind": "offhand",
       "pages": [
-        "Shields_str",
-        "Shields_str_dex",
-        "Shields_str_int",
         "Bucklers"
       ],
+      "parked": "PoE2 1.0 split shields into Tower Shields, Crest Shields and Targes (plus Bucklers). The old Shields_str* pages 404 and PoE2DB has no mod tables for the new classes yet, so shields ship with no tier data rather than buckler ladders. To unpark: add the new pages here, drop this field.",
       "repoe": [
         "Shield",
         "Buckler"
@@ -277,6 +380,17 @@
       ],
       "repoe": [
         "Gloves"
+      ],
+      "spawnTags": [
+        "armour",
+        "dex_armour",
+        "dex_int_armour",
+        "gloves",
+        "int_armour",
+        "str_armour",
+        "str_dex_armour",
+        "str_dex_int_armour",
+        "str_int_armour"
       ]
     },
     {
@@ -294,6 +408,17 @@
       ],
       "repoe": [
         "Boots"
+      ],
+      "spawnTags": [
+        "armour",
+        "boots",
+        "dex_armour",
+        "dex_int_armour",
+        "int_armour",
+        "str_armour",
+        "str_dex_armour",
+        "str_dex_int_armour",
+        "str_int_armour"
       ]
     },
     {
@@ -312,6 +437,17 @@
       ],
       "repoe": [
         "Body Armour"
+      ],
+      "spawnTags": [
+        "armour",
+        "body_armour",
+        "dex_armour",
+        "dex_int_armour",
+        "int_armour",
+        "str_armour",
+        "str_dex_armour",
+        "str_dex_int_armour",
+        "str_int_armour"
       ]
     },
     {
@@ -329,6 +465,17 @@
       ],
       "repoe": [
         "Helmet"
+      ],
+      "spawnTags": [
+        "armour",
+        "dex_armour",
+        "dex_int_armour",
+        "helmet",
+        "int_armour",
+        "str_armour",
+        "str_dex_armour",
+        "str_dex_int_armour",
+        "str_int_armour"
       ]
     },
     {
@@ -341,6 +488,9 @@
       ],
       "repoe": [
         "Amulet"
+      ],
+      "spawnTags": [
+        "amulet"
       ]
     },
     {
@@ -353,6 +503,9 @@
       ],
       "repoe": [
         "Ring"
+      ],
+      "spawnTags": [
+        "ring"
       ]
     },
     {
@@ -365,6 +518,9 @@
       ],
       "repoe": [
         "Belt"
+      ],
+      "spawnTags": [
+        "belt"
       ]
     },
     {
@@ -379,6 +535,11 @@
       ],
       "repoe": [
         "Jewel"
+      ],
+      "spawnTags": [
+        "dexjewel",
+        "intjewel",
+        "strjewel"
       ]
     },
     {
@@ -421,6 +582,9 @@
       ],
       "repoe": [
         "UtilityFlask"
+      ],
+      "spawnTags": [
+        "utility_flask"
       ]
     }
   ],

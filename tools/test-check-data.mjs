@@ -44,6 +44,10 @@ errs = runGates({ ...base, snap: snapOf(fire), prev: snapOf(fire, life) });
 check('a whole item type vanishing fails', errs.some((e) => /"ring"/.test(e)));
 errs = runGates({ ...base, snap: snapOf(fire, entry('Other', ['ring'], ladder(5))), prev: snapOf(fire, life) });
 check('a stat dropped from the scrape is a removal, not a gate failure', errs.length === 0);
+const parkedClasses = [classes[0], { ...classes[1], parked: 'source gone' }];
+errs = runGates({ ...base, classes: parkedClasses, scrape: { _pages: ['Bows→bow (140)'] }, snap: snapOf(fire), prev: snapOf(fire, life) });
+check('a parked class skips the page and vanish gates', errs.length === 0);
+check('a parked class is listed in the report', buildReport({ snap: snapOf(fire), prev: snapOf(fire, life), classes: parkedClasses }).parked.join() === 'ring: source gone');
 
 // ladder helpers
 check('averaged floor is the mean of the lows', floorOf({ ranges: [[10, 12], [20, 30]] }) === 15);

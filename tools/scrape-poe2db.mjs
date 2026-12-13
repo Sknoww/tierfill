@@ -32,7 +32,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { PAGES, SPAWN_TAGS, TOKEN_ORDER } from './item-classes.mjs';
+import { BASE_TAGS, PAGES, SPAWN_TAGS, TOKEN_ORDER } from './item-classes.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = join(here, 'data-sources');
@@ -178,9 +178,12 @@ async function fetchPage(slug) {
 //     normal tier's values and would double up the ladder.
 //   • rows with no numeric roll — no ladder to build.
 //   • rows that can't roll on this class: their spawn tags name a specific tag (anything but
-//     "default") and none of the class's `spawnTags`. Only for classes that declare them.
+//     "default"), every one a tag some class's bases carry, and none of this class's
+//     `spawnTags`. Since 1.0 PoE2DB lists the wand/staff ailment-chance tiers on every page.
+//     A row that names a mechanic tag no base carries (breach_desecration,
+//     genesis_tree_*) is kept: it rolls through that mechanic, not a base.
 // Dedupes within the page by Name|Level|str. Returns [{bucket, key, level, values, raw}].
-export function extractRows(html, report, spawnTags = null) {
+export function extractRows(html, report, spawnTags = null, baseTags = BASE_TAGS) {
   const rows = [];
   const re = /"ModGenerationTypeID"/g;
   const seen = new Set();
@@ -195,7 +198,7 @@ export function extractRows(html, report, spawnTags = null) {
     if (o.Code) continue; // essence / currency variant — duplicate values
     if (spawnTags && Array.isArray(o.spawn_no)) {
       const specific = o.spawn_no.filter((t) => t !== 'default');
-      if (specific.length && !specific.some((t) => spawnTags.has(t))) {
+      if (specific.length && specific.every((t) => baseTags.has(t)) && !specific.some((t) => spawnTags.has(t))) {
         (report.offClass ??= []).push(`${decode(stripTags(o.str)).replace(/\s+/g, ' ').trim()} (${specific.join(', ')})`);
         continue;
       }
