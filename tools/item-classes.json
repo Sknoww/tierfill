@@ -320,6 +320,25 @@
       ]
     },
     {
+      "token": "trap",
+      "category": "weapon.trap",
+      "text": "Trap",
+      "kind": "weapon",
+      "hand": "2h",
+      "pages": [
+        "Traps"
+      ],
+      "repoe": [
+        "TrapTool"
+      ],
+      "spawnTags": [
+        "ranged",
+        "trap",
+        "two_hand_weapon",
+        "weapon"
+      ]
+    },
+    {
       "token": "quiver",
       "category": "armour.quiver",
       "text": "Quiver",
@@ -357,13 +376,32 @@
       "text": "Shield",
       "kind": "offhand",
       "pages": [
+        "Tower_Shields",
+        "Targes",
         "Bucklers"
       ],
-      "parked": "PoE2 1.0 split shields into Tower Shields, Crest Shields and Targes (plus Bucklers). The old Shields_str* pages 404 and PoE2DB has no mod tables for the new classes yet, so shields ship with no tier data rather than buckler ladders. To unpark: add the new pages here, drop this field.",
       "repoe": [
-        "Shield",
+        "TowerShield",
+        "Targe",
+        "CrestShield",
         "Buckler"
-      ]
+      ],
+      "spawnTags": [
+        "armour",
+        "buckler",
+        "crest",
+        "dex_armour",
+        "dex_shield",
+        "shield",
+        "str_armour",
+        "str_dex_armour",
+        "str_dex_shield",
+        "str_int_armour",
+        "str_int_shield",
+        "str_shield",
+        "targe"
+      ],
+      "parked": "PoE2DB's 1.0 shield tables are incomplete (checked 2026-12-13 against RePoE 1.0): Tower_Shields and Targes list one tier for each defence % ladder where RePoE has 8, include evasion/ES mods a tower shield can't roll, and lack + to Strength, + to Armour and all-elemental resistances; Crest_Shields has an empty table. Shields stay with no tier data until PoE2DB fills them in or a per-stat hold-back (#23) can keep the good ladders. The pages, repoe and spawnTags here are ready: to unpark, drop this field and check the RePoE section of patch-diff.md."
     },
     {
       "token": "gloves",

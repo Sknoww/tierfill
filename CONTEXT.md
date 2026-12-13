@@ -112,8 +112,9 @@ RePoE mods.json + base_items.json -> tools/repoe.mjs -> data-sources/repoe/ â”€â
   A PoE2DB mod whose second stat has no text (`[3,6]`) is a hybrid.
 - **Parked classes:** a class with a `parked` reason stays mapped to its GGG category but ships no
   tier data: the scraper skips its pages and `check-data` skips its page, vanish and RePoE checks
-  and lists it in `patch-diff.md`. Shields are parked since 1.0 split them into Tower Shields,
-  Crest Shields and Targes, which PoE2DB had no mod tables for at launch.
+  and lists it in `patch-diff.md`. Shields are parked: 1.0 split them into Tower Shields, Crest
+  Shields and Targes, all still one GGG `armour.shield` category, and PoE2DB's tables for them are
+  incomplete (one tier per defence % ladder, no Strength or flat Armour, Crest Shields empty).
 - **Same-level tiers:** two mods with one stat at one level (Kurgal and Ulaman Abyss mods) are
   one tier spanning both rolls, in the snapshot and in the RePoE cross-check.
 - **Checks:** `check-data` fails on missing pages, unmapped categories, unknown tokens, a
@@ -124,7 +125,7 @@ RePoE mods.json + base_items.json -> tools/repoe.mjs -> data-sources/repoe/ â”€â
   ([repoe-fork](https://repoe-fork.github.io/poe2/)) and lists every tier, level, range or
   item-class disagreement with PoE2DB in `patch-diff.md`. Only a whole class missing on one
   side is a gate. A class gets a mod if any released, for-sale base can roll it: the first
-  `spawn_weights` tag the base carries decides. Abyss (`desecrated`) mods count, because
+  `spawn_weights` tag the base carries decides. Abyss (`desecrated`) and 1.0 `conquerors` mods count, because
   PoE2DB lists them too. Mods that roll only through a tag no base carries
   (`genesis_tree_*`, `breach_desecration`) can't be placed, so they're listed as explained.
   RePoE lagged 10â€“22h behind past launches, so on launch day it's a day+1 check, and the

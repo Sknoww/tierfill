@@ -12,7 +12,7 @@
  *
  * How a RePoE ladder is built, to match what scrape-poe2db.mjs keeps:
  *   • Mods with generation_type prefix/suffix, not essence-only, on the item, desecrated
- *     (Abyss), flask or misc (jewel) domain.
+ *     (Abyss), conquerors (1.0), flask or misc (jewel) domain.
  *   • Item class: a mod can roll on a base when the FIRST spawn_weights tag the base
  *     carries has weight > 0 (the game's rule). A class token (tools/item-classes.json,
  *     `repoe`) gets the mod if any released, for-sale base of its item_class(es) can roll it. The
@@ -43,6 +43,7 @@ const DOMAINS = { item: ['item'], desecrated: ['item', 'misc'], conquerors: ['it
 const TEXT_ALIAS = {
   'grenade skills have # cooldown use': 'grenade skills have # cooldown uses',
   '# charm slot': '# charm slots',
+  'skills which throw traps have # cooldown use': 'skills which throw traps have # cooldown uses',
   'pinned you inflict on rare or unique targets can be consumed # time before being removed':
     'pinned you inflict on rare or unique targets can be consumed # times before being removed',
   'enemies in your storms have -#% to all elemental resistances': 'enemies in your storms have #% to all elemental resistances',

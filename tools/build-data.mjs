@@ -175,6 +175,9 @@ const ALIAS = {
   'allies in your presence deal # to # additional attack lightning damage':
     'Allies in your Presence deal # to # added Attack Lightning Damage',
   '#% increased duration': '#% increased Skill Effect Duration',
+  // PoE2DB pluralises the roll ("# cooldown uses"); the trade stat is singular.
+  'grenade skills have # cooldown uses': 'Grenade Skills have +# Cooldown Use',
+  'skills which throw traps have # cooldown uses': 'Skills which Throw Traps have +# Cooldown Use',
   // Sign-flipped flask/charm mod: PoE2DB lists it as "reduced Charges per use", but the
   // trade site's searchable stat is the positive-axis "#% increased Charges per use"
   // (a reduction is a NEGATIVE roll there). Aliased here so it joins the GGG id, and
