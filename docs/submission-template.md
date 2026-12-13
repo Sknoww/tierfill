@@ -36,6 +36,14 @@
 ```
 Changelog
 
+v1.3.0
+• Updated for Path of Exile 2 1.0: every tier ladder rebuilt from the 1.0 game
+  data.
+• Talismans now get a tier picker and result badges.
+• Traps now get a tier picker and result badges.
+• Shields have no tier picker for now: our source's 1.0 shield data is
+  incomplete, and shields come back in an update once it's fixed.
+
 v1.2.1
 • Fixed scrambled tier numbers on several ladders where PoE2DB had mixed in
   tiers belonging to other item bases. Affected "Level of all Spell Skills"
