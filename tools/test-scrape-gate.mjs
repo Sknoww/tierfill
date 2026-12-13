@@ -2,7 +2,7 @@
  * Scrape-gate tests — the fail-fast rules in scrape-poe2db.mjs (issue #1).
  * Run: node tools/test-scrape-gate.mjs
  */
-import { pageGate, previousRowCounts, MIN_ROWS, extractRows } from './scrape-poe2db.mjs';
+import { pageGate, previousRowCounts, MIN_ROWS, extractRows, stripKeywords } from './scrape-poe2db.mjs';
 
 let pass = 0, fail = 0;
 const check = (name, cond) => { if (cond) pass++; else { fail++; console.log(`✖ ${name}`); } };
@@ -55,6 +55,11 @@ check('no spawnTags → no filter',extractRows(page({ str: `Grants ${v(51, 56)}%
 report = { parked: [] };
 rows = extractRows(page({ str: `Minions have ${v(4, 8)}% increased maximum Life<br><span class=\"secondary\">minion area of effect +% [3,6]</span>` }), report);
 check('untranslated second stat parks a hybrid', rows.length === 0 && report.parked.length === 1);
+
+rows = extractRows(page({ str: `[Impales] ${v(1, 2)} times on Hit with Slam Skills` }), { parked: [] });
+check('keyword markup stripped from the stat text', rows.length === 1 && rows[0].key === 'impales # times on hit with slam skills');
+check('[Id|Word] keyword keeps the shown word', stripKeywords('[Impale|Impales] on Hit') === 'Impales on Hit');
+check('numeric hybrid roll kept', stripKeywords('minion area of effect +% [3,6]') === 'minion area of effect +% [3,6]');
 
 if (fail) { console.log(`\n✖ ${fail} scrape-gate test(s) failed (${pass} passed)`); process.exit(1); }
 console.log(`✅ all scrape-gate tests passed (${pass} passed)`);

@@ -36,10 +36,17 @@ export const REPOE_BASE = 'https://repoe-fork.github.io/poe2/';
 export const REPOE_FILES = ['mods.json', 'base_items.json'];
 // Mod domain → the base domains it rolls on. Desecrated (Abyss) mods are on PoE2DB's class
 // pages too, for equipment and jewels; their lord tag (kurgal_mod…) comes from the
-// desecration, not the base.
-const DOMAINS = { item: ['item'], desecrated: ['item', 'misc'], flask: ['flask'], misc: ['misc'] };
+// desecration, not the base. Conquerors mods (1.0: one level-65 tier per class) are on
+// PoE2DB's class pages too.
+const DOMAINS = { item: ['item'], desecrated: ['item', 'misc'], conquerors: ['item'], flask: ['flask'], misc: ['misc'] };
 // RePoE wording → PoE2DB wording, where the two render the same stat differently.
-const TEXT_ALIAS = { 'grenade skills have # cooldown use': 'grenade skills have # cooldown uses' };
+const TEXT_ALIAS = {
+  'grenade skills have # cooldown use': 'grenade skills have # cooldown uses',
+  '# charm slot': '# charm slots',
+  'pinned you inflict on rare or unique targets can be consumed # time before being removed':
+    'pinned you inflict on rare or unique targets can be consumed # times before being removed',
+  'enemies in your storms have -#% to all elemental resistances': 'enemies in your storms have #% to all elemental resistances',
+};
 
 // Same key as scrape-poe2db.mjs bucketKey + check-data normJoin.
 export const keyOf = (t) => (t || '').replace(/\+/g, '').toLowerCase().replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim();

@@ -81,6 +81,11 @@ const decode = (s) =>
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
 
+// Game keyword markup PoE2DB sometimes leaves unresolved: "[Impales] (1—2) times…" or
+// "[Impale|Impales]" → the shown word. Only brackets that start with a letter, so the raw
+// "[3,6]" roll of an untranslated hybrid stat survives.
+export const stripKeywords = (s) => (s || '').replace(/\[(?:[A-Za-z][^\]|[]*\|)?([A-Za-z][^\]|[]*)\]/g, '$1');
+
 // Parse the roll inside one <span class='mod-value'> → [lo,hi] strings. PoE2DB marks EVERY
 // roll with this span, whether a range "(5—6)" / "(88—101)", a fixed "15", or a signed
 // "+2". (A parens-only pass misses the fixed/bare forms — that was a false-park bug.)
@@ -100,7 +105,7 @@ function parseClause(html) {
     if (pair) values.push(pair);
     return '#';
   });
-  let text = decode(stripTags(blanked)).replace(/\s+/g, ' ').trim();
+  let text = stripKeywords(decode(stripTags(blanked))).replace(/\s+/g, ' ').trim();
   // Word-value tier: the bottom rung spells its "1" as a word with no mod-value span
   // ("Loads an additional bolt", "fire an additional Arrow"). Treat as 1 and rewrite to the
   // plural "# additional <noun>s" so it merges with the higher, digit-valued tiers.

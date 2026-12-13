@@ -3391,6 +3391,30 @@
         }
       ]
     },
+    "ambushing_hits_inflict_corrupted_blood_equal_to_x_of_damage": {
+      "display": "ambushing hits inflict corrupted blood equal to #% of damage",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "1-handed",
+      "types": [
+        "dagger"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              30,
+              50
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "archon_recovery_period_expires_x_faster": {
       "display": "Archon recovery period expires #% faster",
       "tradeStatId": "explicit.stat_2586152168",
@@ -3746,6 +3770,30 @@
         }
       ]
     },
+    "break_x_of_armour_on_heavy_stunning_an_enemy": {
+      "display": "break #% of armour on heavy stunning an enemy",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Ring",
+      "types": [
+        "ring"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              10,
+              25
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "causes_x_increased_stun_buildup": {
       "display": "Causes #% increased Stun Buildup",
       "tradeStatId": "explicit.stat_791928121",
@@ -3947,6 +3995,30 @@
           ]
         }
       ]
+    },
+    "curse_skills_have_x_reduced_skill_effect_duration": {
+      "display": "curse skills have #% reduced skill effect duration",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Helmet",
+      "types": [
+        "helmet"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              50,
+              30
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
     },
     "dagger_skills_have_x_chance_to_double_number_of_projectiles_": {
       "display": "dagger skills have #% chance to double number of projectiles fired",
@@ -4226,6 +4298,30 @@
         }
       ]
     },
+    "enemies_in_your_storms_have_x_to_all_elemental_resistances": {
+      "display": "enemies in your storms have #% to all elemental resistances",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Ring",
+      "types": [
+        "ring"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              25,
+              15
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "enemies_you_mark_take_x_increased_damage": {
       "display": "Enemies you Mark take #% increased Damage",
       "tradeStatId": "explicit.stat_2083058281",
@@ -4354,6 +4450,30 @@
             [
               10,
               15
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "freeze_you_inflict_can_be_consumed_x_times_before_being_remo": {
+      "display": "freeze you inflict can be consumed # times before being removed",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "2-handed",
+      "types": [
+        "quarterstaff"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              1,
+              1
             ]
           ]
         }
@@ -4497,6 +4617,30 @@
           ]
         }
       ]
+    },
+    "gain_x_darkness_on_hit_with_chaos_skills": {
+      "display": "gain # darkness on hit with chaos skills",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Amulet",
+      "types": [
+        "amulet"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
     },
     "gain_x_life_per_enemy_hit_with_attacks": {
       "display": "Gain # Life per Enemy Hit with Attacks",
@@ -5470,6 +5614,29 @@
         }
       ]
     },
+    "gain_x_of_maximum_life_as_extra_maximum_energy_shield": {
+      "display": "Gain #% of maximum Life as Extra maximum Energy Shield",
+      "tradeStatId": "explicit.stat_1228337241",
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Body Armour",
+      "types": [
+        "body-armour"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              5,
+              10
+            ]
+          ]
+        }
+      ]
+    },
     "gain_x_of_maximum_mana_as_armour": {
       "display": "Gain #% of Maximum Mana as Armour",
       "tradeStatId": "explicit.stat_514290151",
@@ -6060,6 +6227,31 @@
       ],
       "_needsCanonicalText": true
     },
+    "impales_x_times_on_hit_with_slam_skills": {
+      "display": "impales # times on hit with slam skills",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "One Hand Mace / Two Hand Mace",
+      "types": [
+        "one-hand-mace",
+        "two-hand-mace"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "inflict_anaemia_on_hit_increasing_additional_life_loss_from_": {
       "display": "inflict anaemia on hit, increasing additional life loss from corrupted blood by #%",
       "tradeStatId": null,
@@ -6078,6 +6270,54 @@
             [
               2,
               3
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "inflict_haunted_for_x_seconds_on_blinding_an_enemy": {
+      "display": "inflict haunted for # seconds on blinding an enemy",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Gloves",
+      "types": [
+        "gloves"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              6,
+              6
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "inflicts_corrupted_blood_equal_to_x_of_physical_hit_damage": {
+      "display": "inflicts corrupted blood equal to #% of physical hit damage",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "1-handed",
+      "types": [
+        "spear"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              25,
+              35
             ]
           ]
         }
@@ -7982,6 +8222,54 @@
         }
       ]
     },
+    "opening_blows_leech_x_of_physical_attack_damage_as_life": {
+      "display": "opening blows leech #% of physical attack damage as life",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Amulet",
+      "types": [
+        "amulet"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "pinned_you_inflict_on_rare_or_unique_targets_can_be_consumed": {
+      "display": "pinned you inflict on rare or unique targets can be consumed # times before being removed",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Gloves",
+      "types": [
+        "gloves"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "prevent_x_of_damage_from_deflected_hits": {
       "display": "Prevent #% of Damage from Deflected Hits",
       "tradeStatId": "explicit.stat_3552135623",
@@ -8767,6 +9055,30 @@
         }
       ]
     },
+    "repeatable_attacks_have_x_chance_to_repeat_an_additional_tim": {
+      "display": "repeatable attacks have #% chance to repeat an additional time",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Bow",
+      "types": [
+        "bow"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              15,
+              25
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "sand_disks_have_x_increased_area_of_effect": {
       "display": "sand disks have #% increased area of effect",
       "tradeStatId": null,
@@ -8879,6 +9191,30 @@
             [
               10,
               15
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "skills_generate_x_glory_when_you_warcry": {
+      "display": "skills generate # glory when you warcry",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Helmet",
+      "types": [
+        "helmet"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              3,
+              5
             ]
           ]
         }
@@ -9642,6 +9978,54 @@
       ],
       "_needsCanonicalText": true
     },
+    "x_chance_to_daze_on_hit": {
+      "display": "#% chance to daze on hit",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "2-handed",
+      "types": [
+        "quarterstaff"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              10,
+              20
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "x_chance_to_double_projectiles_of_merging_skills": {
+      "display": "#% chance to double projectiles of merging skills",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Crossbow",
+      "types": [
+        "crossbow"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              15,
+              25
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "x_chance_to_gain_a_charge_when_you_kill_an_enemy": {
       "display": "#% Chance to gain a Charge when you kill an enemy",
       "tradeStatId": "explicit.stat_828533480",
@@ -9733,6 +10117,29 @@
         }
       ],
       "_needsCanonicalText": true
+    },
+    "x_chance_to_gain_nature_s_archon_when_your_plants_overgrow": {
+      "display": "#% chance to gain Nature's Archon when your Plants Overgrow",
+      "tradeStatId": "explicit.stat_3518449420",
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Bow",
+      "types": [
+        "bow"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      ]
     },
     "x_chance_when_collecting_an_elemental_infusion_to_gain_an": {
       "display": "#% chance when collecting an elemental infusion to gain an",
@@ -9859,6 +10266,30 @@
           ]
         }
       ]
+    },
+    "x_charm_slots": {
+      "display": "# charm slots",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Belt",
+      "types": [
+        "belt"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
     },
     "x_faster_curse_activation__1": {
       "display": "#% faster Curse Activation",
@@ -11486,6 +11917,29 @@
         }
       ]
     },
+    "x_increased_blind_effect_2": {
+      "display": "#% increased Blind Effect",
+      "tradeStatId": "explicit.stat_1585769763",
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Gloves",
+      "types": [
+        "gloves"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              40,
+              50
+            ]
+          ]
+        }
+      ]
+    },
     "x_increased_block_chance": {
       "display": "#% increased Block chance",
       "tradeStatId": "explicit.stat_4147897060",
@@ -11550,6 +12004,52 @@
             [
               4,
               6
+            ]
+          ]
+        }
+      ]
+    },
+    "x_increased_bonuses_gained_from_left_equipped_ring": {
+      "display": "#% increased bonuses gained from left Equipped Ring",
+      "tradeStatId": "explicit.stat_513747733",
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Belt",
+      "types": [
+        "belt"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              15,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    "x_increased_bonuses_gained_from_right_equipped_ring": {
+      "display": "#% increased bonuses gained from right Equipped Ring",
+      "tradeStatId": "explicit.stat_3885501357",
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Belt",
+      "types": [
+        "belt"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              15,
+              20
             ]
           ]
         }
@@ -19587,6 +20087,30 @@
         }
       ]
     },
+    "x_increased_reservation_efficiency_of_skills": {
+      "display": "#% increased reservation efficiency of skills",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Ring",
+      "types": [
+        "ring"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              5,
+              10
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "x_increased_sand_disk_travel_distance": {
       "display": "#% increased sand disk travel distance",
       "tradeStatId": null,
@@ -19775,6 +20299,30 @@
           ]
         }
       ]
+    },
+    "x_increased_skill_speed_while_in_storm_skills_you_use_yourse": {
+      "display": "#% increased skill speed while in storm skills you use yourself",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Ring",
+      "types": [
+        "ring"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              10,
+              12
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
     },
     "x_increased_spell_damage__1": {
       "display": "#% increased Spell Damage",
@@ -22367,6 +22915,54 @@
         }
       ]
     },
+    "x_of_elemental_damage_taken_recouped_as_life": {
+      "display": "#% of elemental damage taken recouped as life",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Body Armour",
+      "types": [
+        "body-armour"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              15,
+              20
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "x_of_evasion_rating_also_grants_elemental_damage_reduction": {
+      "display": "#% of evasion rating also grants elemental damage reduction",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Body Armour",
+      "types": [
+        "body-armour"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              10,
+              15
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
     "x_of_recovery_applied_instantly": {
       "display": "#% of Recovery applied Instantly",
       "tradeStatId": "explicit.stat_2503377690",
@@ -22558,6 +23154,30 @@
             [
               50,
               50
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "x_reduced_armour_break_taken": {
+      "display": "#% reduced armour break taken",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Body Armour",
+      "types": [
+        "body-armour"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              100,
+              100
             ]
           ]
         }
@@ -27616,6 +28236,54 @@
         {
           "tier": 3,
           "ilvl": 5,
+          "ranges": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "x_to_level_of_all_warcry_skill_gems": {
+      "display": "# to level of all warcry skill gems",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Amulet",
+      "types": [
+        "amulet"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
+          "ranges": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "_needsCanonicalText": true
+    },
+    "x_to_level_of_all_wind_skill_gems": {
+      "display": "# to level of all wind skill gems",
+      "tradeStatId": null,
+      "affix": "suffix",
+      "affixType": "explicit",
+      "isAveraged": false,
+      "family": "Ring",
+      "types": [
+        "ring"
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "ilvl": 65,
           "ranges": [
             [
               1,
