@@ -5,8 +5,8 @@
 <h1 align="center">TierFill — PoE2 Trade Tier Filter</h1>
 
 <p align="center">
-  Filter <a href="https://www.pathofexile.com/trade2">Path of Exile 2 trade</a> stat mods by
-  <b>tier</b> instead of raw numbers.
+  Filter <a href="https://pathofexile2.com/trade">Path of Exile 2 trade</a> stat mods by
+  <b>tier</b> instead of raw numbers, on pathofexile2.com/trade and the older pathofexile.com/trade2.
 </p>
 
 ---

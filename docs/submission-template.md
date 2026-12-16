@@ -36,6 +36,11 @@
 ```
 Changelog
 
+v1.4.0
+• Works on the new trade site at pathofexile2.com/trade as well as
+  pathofexile.com/trade2. Your browser may ask you to allow the new site after
+  this update.
+
 v1.3.0
 • Updated for Path of Exile 2 1.0: every tier ladder rebuilt from the 1.0 game
   data.
@@ -148,7 +153,8 @@ Append the **Living changelog** block above to the end of each store description
 
 ```
 TierFill is a content script for the Path of Exile 2 trade site
-(https://www.pathofexile.com/trade2). It collects no data and makes no network
+(https://pathofexile2.com/trade and https://www.pathofexile.com/trade2). It
+collects no data and makes no network
 requests. Source: https://github.com/Sknoww/tierfill
 
 {{REVIEWER_DELTA}} — all driven by the bundled data snapshot, no new host or API
@@ -166,7 +172,8 @@ short demo video linked below.
 
 To test:
 1. Log in to a free Path of Exile account and open
-   https://www.pathofexile.com/trade2, then start a search (any league).
+   https://pathofexile2.com/trade (or https://www.pathofexile.com/trade2), then
+   start a search (any league).
 2. Add a stat filter such as "Adds # to # Physical Damage to Attacks".
 3. A small tier picker appears left of the MIN box; selecting a tier fills the
    computed minimum value. No search is triggered automatically.

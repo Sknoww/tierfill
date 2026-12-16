@@ -60,7 +60,8 @@ site and fills the computed minimum value for the tier you choose.
 **Permission justification** (host access to the trade site):
 ```
 The extension runs a content script only on Path of Exile 2 trade pages
-(www.pathofexile.com/trade2) to read the stat-filter rows and fill in tier values.
+(pathofexile2.com/trade and www.pathofexile.com/trade2) to read the stat-filter rows and
+fill in tier values.
 It needs access to those pages to add its controls. It makes no network requests
 and accesses no other sites.
 ```

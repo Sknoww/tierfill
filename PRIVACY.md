@@ -14,7 +14,7 @@ TierFill does not collect, store, transmit, or share any personal data.
 - **No accounts.** No login, registration, or personal information is required or requested.
 
 The extension only reads and writes the trade site's own filter inputs on
-`pathofexile.com/trade2` in order to fill in tier values for you. Nothing leaves your device.
+`pathofexile2.com/trade` and `pathofexile.com/trade2` in order to fill in tier values for you. Nothing leaves your device.
 
 If this policy ever changes, the updated version will be posted in this file in the project
 repository.

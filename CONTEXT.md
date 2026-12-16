@@ -25,7 +25,7 @@ searched mods on results with their real tier.
 | Decision | Choice |
 | --- | --- |
 | Platform | Manifest V3 for Firefox and Chrome, one codebase, no polyfill |
-| Game scope | PoE2 only (`/trade2/`) |
+| Game scope | PoE2 only: `pathofexile2.com/trade/` and `www.pathofexile.com/trade2/`, which share the same page markup |
 | Form factor | Per-row control left of MIN; the user adds the stat the normal way |
 | Search | Never automatic; we fill MIN and the user clicks Search |
 | Coverage | Explicit mods only; rows without data get no control rather than a guess |
@@ -156,13 +156,15 @@ RePoE mods.json + base_items.json -> tools/repoe.mjs -> data-sources/repoe/ ─�
 
 ## Writing to the site
 
-trade2 is Vue, not AngularJS. To fill MIN, call the native value setter, then dispatch
+Both trade sites are Vue, not AngularJS. To fill MIN, call the native value setter, then dispatch
 `input`, `change` and `blur`. This doesn't trigger a search. Clicking `button.search-btn`
 does, and synthetic Enter doesn't.
 
 Held in reserve for adding a stat automatically (`FINDINGS §8–9`):
 - Drive `input.multiselect__input` and select with `mousedown`; this runs zero searches.
-- Navigate to a `?q=` URL, which hydrates the row and runs one search.
+- Navigate to a `?q=` URL, which hydrates the row and runs one search. Checked on trade2
+  only: on pathofexile2.com/trade a `?q=` URL gave an empty search (2026-12-15), and its
+  URLs carry the query encoded in the path instead.
 
 ## Coexistence
 
