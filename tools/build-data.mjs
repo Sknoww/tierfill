@@ -19,6 +19,8 @@
  *       EXACT display text the trade site renders + each mod's stat_id. Needed so injected
  *       rows actually match (enhancer keys are lowercased and drop the leading "+").
  *       Shape: { result: [ { id, label, entries: [ {id, text, type}... ] } ] }
+ *   • tools/hold-back.json       Checked in. Stats (or one family of a stat) a release leaves
+ *       out on purpose; their ladders are dropped after the build. See tools/hold-back.mjs.
  *
  * Decisions baked in (see CONTEXT.md):
  *   • Explicit only — ingest the `prefix` + `suffix` buckets (both render as "explicit"
@@ -35,6 +37,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { ONE_H, TWO_H } from './item-classes.mjs';
+import { loadHoldBack, heldBy, holdLabel } from './hold-back.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -464,6 +467,20 @@ async function main() {
     }
   }
 
+  // Hold-back list (tools/hold-back.json): drop the ladders a release deliberately leaves
+  // out. Done after keying, so the families that stay keep their snapshot keys.
+  const holdBack = loadHoldBack();
+  const heldBack = [], usedHolds = new Set();
+  for (const [k, e] of Object.entries(stats)) {
+    const h = heldBy(e, holdBack);
+    if (!h) continue;
+    usedHolds.add(h);
+    heldBack.push(`${e.display} [${e.family}]: ${h.reason}`);
+    report.counts.entries -= e.tiers.length;
+    delete stats[k];
+  }
+  const unusedHolds = holdBack.filter((h) => !usedHolds.has(h)).map(holdLabel);
+
   // sort keys for clean diffs
   const sortedStats = {};
   for (const k of Object.keys(stats).sort()) sortedStats[k] = stats[k];
@@ -501,6 +518,9 @@ async function main() {
     console.log(`pruned rungs:     ${report.prunedRung.length}  (redundant value already reachable at lower ilvl)`);
     for (const p of report.prunedRung) console.log(`  ⌫ ${p}`);
   }
+  console.log(`held back:        ${heldBack.length}${holdBack.length ? '' : '  (tools/hold-back.json is empty)'}`);
+  for (const h of heldBack) console.log(`  ⏸ ${h}`);
+  for (const h of unusedHolds) console.log(`  ⚠ hold-back entry matched nothing: ${h}`);
   if (ggg && report.unmatchedGgg.length) {
     console.log('\nunmatched against GGG (will ship with raw enhancer text, tradeStatId=null):');
     for (const u of report.unmatchedGgg) console.log(`  · ${u}`);
@@ -520,6 +540,8 @@ async function main() {
           multiFamily: report.multiFamily,
           skippedOverride: report.skippedOverride,
           overridden,
+          heldBack,
+          unusedHoldBack: unusedHolds,
         },
         null,
         2,

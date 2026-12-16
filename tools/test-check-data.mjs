@@ -27,7 +27,7 @@ const ggg = (...ids) => ({ result: [{ id: 'explicit', entries: ids.map((id) => (
 
 const fire = entry('Adds # to # Fire Damage', ['bow'], ladder(50, 30, 10), 'explicit.fire');
 const life = entry('+# to maximum Life', ['ring'], ladder(40, 20), 'explicit.life');
-const base = { classes, ignored, scrape, filters: filters(), gggStats: ggg('explicit.fire', 'explicit.life') };
+const base = { classes, ignored, holdBack: [], scrape, filters: filters(), gggStats: ggg('explicit.fire', 'explicit.life') };
 
 // gates
 check('clean build passes every gate', runGates({ ...base, snap: snapOf(fire, life), prev: snapOf(fire, life) }).length === 0);
@@ -47,7 +47,26 @@ check('a stat dropped from the scrape is a removal, not a gate failure', errs.le
 const parkedClasses = [classes[0], { ...classes[1], parked: 'source gone' }];
 errs = runGates({ ...base, classes: parkedClasses, scrape: { _pages: ['Bows→bow (140)'] }, snap: snapOf(fire), prev: snapOf(fire, life) });
 check('a parked class skips the page and vanish gates', errs.length === 0);
-check('a parked class is listed in the report', buildReport({ snap: snapOf(fire), prev: snapOf(fire, life), classes: parkedClasses }).parked.join() === 'ring: source gone');
+check('a parked class is listed in the report', buildReport({ snap: snapOf(fire), prev: snapOf(fire, life), classes: parkedClasses, holdBack: [] }).parked.join() === 'ring: source gone');
+
+// hold-back list
+const holdLife = [{ stat: '+# to maximum Life', reason: 'bad source ladder', issue: 99 }];
+const scrapeLife = { ...scrape, prefix: { ...scrape.prefix, '+# to maximum life': [] } };
+errs = runGates({ ...base, scrape: scrapeLife, snap: snapOf(fire), prev: snapOf(fire, life) });
+check('without a hold-back, dropping a scraped stat fails both gates', errs.length === 2);
+errs = runGates({ ...base, scrape: scrapeLife, holdBack: holdLife, snap: snapOf(fire), prev: snapOf(fire, life) });
+check('a held-back stat skips the lost-id and vanished-type gates', errs.length === 0);
+errs = runGates({ ...base, holdBack: [{ ...holdLife[0], type: 'bow' }], snap: snapOf(fire), prev: snapOf(fire, life) });
+check('a hold-back for another type exempts nothing', errs.some((e) => /"ring"/.test(e)));
+const lifeBoth = [entry('+# to maximum Life', ['ring'], ladder(40, 20), 'explicit.life'), entry('+# to maximum Life', ['bow'], ladder(90, 60), 'explicit.life')];
+errs = runGates({ ...base, scrape: scrapeLife, holdBack: [{ ...holdLife[0], type: 'ring' }], snap: snapOf(fire), prev: snapOf(fire, ...lifeBoth) });
+check('an id is only exempt when every family is held back', errs.some((e) => /explicit\.life/.test(e)));
+let hr = buildReport({ snap: snapOf(fire), prev: snapOf(fire, life), classes, holdBack: holdLife });
+check('held-back entries are listed', hr.heldBack.join() === '+# to maximum Life [all types]: bad source ladder (#99)');
+check('a held-back removal is marked', hr.removedStats.join() === '+# to maximum Life (held back)');
+hr = buildReport({ snap: snapOf(fire, lifeBoth[1]), prev: snapOf(fire, ...lifeBoth), classes, holdBack: [{ ...holdLife[0], type: 'ring' }] });
+check('a held-back family is marked where its type is lost', hr.moved.length === 1 && /no longer on ring \(held back\)/.test(hr.moved[0]));
+check('markdown has the held-back section', /## Held back \(tools\/hold-back\.json; not shipped\) \(1\)/.test(renderMarkdown({ errors: [], report: hr, prevLabel: 't' })));
 
 // ladder helpers
 check('averaged floor is the mean of the lows', floorOf({ ranges: [[10, 12], [20, 30]] }) === 15);
@@ -63,7 +82,7 @@ const now = snapOf(
   entry('New stat', ['ring'], ladder(9), null),
   entry('Scrambled', ['ring'], ladder(1, 3)),
 );
-const r = buildReport({ snap: now, prev, gggStats: ggg('a', 'b'), gggPrev: ggg('a'), classes });
+const r = buildReport({ snap: now, prev, gggStats: ggg('a', 'b'), gggPrev: ggg('a'), classes, holdBack: [] });
 check('added and removed stats', r.addedStats.join() === 'New stat,Scrambled' && r.removedStats.join() === 'Gone');
 check('type gained and family change reported once', r.moved.length === 1 && /now also on bow/.test(r.moved[0]));
 check('tier count and T1 shift flagged', r.ladders.length === 1 && /3 → 4 tiers/.test(r.ladders[0]) && /T1 floor 50 → 80/.test(r.ladders[0]));

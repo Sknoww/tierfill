@@ -39,6 +39,7 @@ const unparked = (classes) => classes.filter((c) => !c.parked);
 import { MIN_ROWS, previousRowCounts } from './scrape-poe2db.mjs';
 import { categoryOptions } from './capture-ggg.mjs';
 import { REPOE_DIR, buildLadders, crossCheck, fetchedAt } from './repoe.mjs';
+import { loadHoldBack, heldBy, holdLine } from './hold-back.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -90,7 +91,7 @@ const explicitIds = (stats) =>
   new Map(((stats && stats.result) || []).filter((g) => g.id === 'explicit').flatMap((g) => g.entries).map((e) => [e.id, e.text]));
 
 // ── gates ──────────────────────────────────────────────────────────────────────
-export function runGates({ snap, prev, classes = CLASSES, ignored = IGNORED, scrape, filters, gggStats, repoe }) {
+export function runGates({ snap, prev, classes = CLASSES, ignored = IGNORED, holdBack = loadHoldBack(), scrape, filters, gggStats, repoe }) {
   const errors = [];
   const known = new Set(classes.map((c) => c.token));
 
@@ -129,20 +130,23 @@ export function runGates({ snap, prev, classes = CLASSES, ignored = IGNORED, scr
   if (prev) {
     // 4. lost trade ids. A stat the scrape still carries must keep its id; one the scrape
     //    dropped is a removal (listed in the report), since GGG keeps old ids for legacy items.
+    //    An id whose every ladder is on the hold-back list is left out on purpose.
     const now = idsOf(snap);
     const ggg = explicitIds(gggStats);
     const scraped = new Set(['prefix', 'suffix'].flatMap((b) => Object.keys((scrape && scrape[b]) || {})).map(normJoin));
     for (const id of idsOf(prev)) {
       if (now.has(id) || (gggStats && !ggg.has(id))) continue;
+      if (Object.values(prev.stats).filter((e) => e.tradeStatId === id).every((e) => heldBy(e, holdBack))) continue;
       const was = Object.values(prev.stats).find((e) => e.tradeStatId === id);
       if (scraped.has(normJoin(was.display)) || Object.values(snap.stats).some((e) => e.display === was.display)) {
         errors.push(`Trade stat ${id} ("${was.display}") is still scraped but lost its trade id. Check the GGG join or ALIAS in build-data.mjs.`);
       }
     }
-    // 5. vanished item types
+    // 5. vanished item types, unless the type is parked or all its ladders are held back
     const nowTokens = tokensOf(snap);
     const parked = new Set(classes.filter((c) => c.parked).map((c) => c.token));
-    for (const t of tokensOf(prev)) if (!nowTokens.has(t) && !parked.has(t)) errors.push(`Item type "${t}" had tier data before and has none now.`);
+    const allHeld = (t) => Object.values(prev.stats).filter((e) => (e.types || []).includes(t)).every((e) => heldBy(e, holdBack));
+    for (const t of tokensOf(prev)) if (!nowTokens.has(t) && !parked.has(t) && !allHeld(t)) errors.push(`Item type "${t}" had tier data before and has none now.`);
   }
 
   // 6. RePoE and PoE2DB agree on which item classes have mods at all
@@ -151,15 +155,17 @@ export function runGates({ snap, prev, classes = CLASSES, ignored = IGNORED, scr
 }
 
 // ── report ─────────────────────────────────────────────────────────────────────
-export function buildReport({ snap, prev, gggStats, gggPrev, classes = CLASSES, scrape, repoe }) {
+export function buildReport({ snap, prev, gggStats, gggPrev, classes = CLASSES, holdBack = loadHoldBack(), scrape, repoe }) {
   const r = { addedStats: [], removedStats: [], moved: [], ladders: [], order: [], unjoined: [], gggAdded: [], weaponT1: [], repoe: null };
   if (repoe && scrape) r.repoe = crossCheck({ scrape, repoe, classes: unparked(classes) });
   r.parked = classes.filter((c) => c.parked).map((c) => `${c.token}: ${c.parked}`);
+  r.heldBack = holdBack.map(holdLine);
   const now = byDisplayType(snap);
   const before = prev ? byDisplayType(prev) : new Map();
 
   for (const d of [...now.keys()].sort()) if (prev && !before.has(d)) r.addedStats.push(d);
-  for (const d of [...before.keys()].sort()) if (!now.has(d)) r.removedStats.push(d);
+  const held = (e) => (heldBy(e, holdBack) ? ' (held back)' : '');
+  for (const d of [...before.keys()].sort()) if (!now.has(d)) r.removedStats.push(`${d}${held([...before.get(d).values()][0])}`);
 
   // per display: compare each item type's family and ladder
   for (const [d, types] of now) {
@@ -180,7 +186,7 @@ export function buildReport({ snap, prev, gggStats, gggPrev, classes = CLASSES, 
       if (f0 !== 0 && Math.abs(f1 - f0) / Math.abs(f0) > T1_SHIFT) notes.push(`T1 floor ${f0} → ${f1}`);
       if (notes.length) r.ladders.push(`${d} [${famName(e.types)}]: ${notes.join('; ')}`);
     }
-    for (const t of old.keys()) if (!types.has(t)) lost.push(t);
+    for (const [t, o] of old) if (!types.has(t)) lost.push(`${t}${held(o)}`);
     const parts = [];
     if (gained.length) parts.push(`now also on ${gained.join(', ')}`);
     if (lost.length) parts.push(`no longer on ${lost.join(', ')}`);
@@ -235,6 +241,7 @@ export function renderMarkdown({ errors, report: r, prevLabel, repoeLabel = 'not
   );
   list('Hard gate failures', errors, 'None. All gates passed.');
   list('Parked item classes (no tier data shipped)', r.parked || [], 'None.');
+  list('Held back (tools/hold-back.json; not shipped)', r.heldBack || [], 'None.');
   list('Stats added', r.addedStats, 'None.');
   list('Stats removed', r.removedStats, 'None.');
   list('Stats whose item types or families changed', r.moved, 'None.');
@@ -319,6 +326,7 @@ async function main() {
   console.log(`ladders out of order:         ${n('order')}`);
   console.log(`new stats without a trade id: ${n('unjoined')}`);
   console.log(`GGG explicit stats added:     ${n('gggAdded')}`);
+  console.log(`held back:                    ${n('heldBack')}`);
   if (report.repoe) {
     const x = report.repoe;
     console.log(`RePoE disagreements:          ${x.classes.length} class, ${x.ladders.length} ladder, ${x.onlyPoe2db.length} PoE2DB-only, ${x.onlyRepoe.length} RePoE-only (+${x.explained.length} explained)`);

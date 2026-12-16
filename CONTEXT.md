@@ -115,6 +115,12 @@ RePoE mods.json + base_items.json -> tools/repoe.mjs -> data-sources/repoe/ â”€â
   and lists it in `patch-diff.md`. Shields are parked: 1.0 split them into Tower Shields, Crest
   Shields and Targes, all still one GGG `armour.shield` category, and PoE2DB's tables for them are
   incomplete (one tier per defence % ladder, no Strength or flat Armour, Crest Shields empty).
+- **Held-back stats:** `tools/hold-back.json` lists stats a release leaves out on purpose,
+  keyed by display text, with an optional item type token that holds back only that family's
+  ladder. `build-data` drops them after keying, so the other families keep their snapshot
+  keys. `check-data` lists them in `patch-diff.md` and skips them in the lost-id and
+  vanished-type gates. It's the launch-day escape hatch for a source error; it's empty between
+  incidents.
 - **Same-level tiers:** two mods with one stat at one level (Kurgal and Ulaman Abyss mods) are
   one tier spanning both rolls, in the snapshot and in the RePoE cross-check.
 - **Checks:** `check-data` fails on missing pages, unmapped categories, unknown tokens, a
@@ -177,7 +183,7 @@ automate searches or add load to GGG's servers.
 ## Testing and release
 
 - **Tests:** `node tools/validate.mjs`, plus `tools/test-affix.mjs`, `test-detect.mjs`,
-  `test-family-label.mjs`, `test-jewel.mjs`, `test-check-data.mjs`, `test-repoe.mjs` and `test-spot-check.mjs`. There are no dependencies or `package.json`.
+  `test-family-label.mjs`, `test-jewel.mjs`, `test-check-data.mjs`, `test-hold-back.mjs`, `test-repoe.mjs` and `test-spot-check.mjs`. There are no dependencies or `package.json`.
 - **Release:** bump `manifest.json`, tag `vX.Y.Z` and push. The workflow checks the tag
   against the manifest and attaches both store zips to a GitHub Release.
 - **Launch day:** `docs/launch-runbook.md`, with the submission pre-drafted in

@@ -35,7 +35,7 @@ whole day on one machine. To use a fresh clone, run step 0 there first.
 | T+30m | **Live spot-check.** Print the snippet and paste it into devtools on `pathofexile.com/trade2`. It records the listings the page already loads and runs no searches. Search by hand for 10–20 mods: the printed list plus every changed ladder and any new class. Run `tierfillSpot.save()`, then check the file. Every band it lists as disagreeing is GGG's own tier range missing from the snapshot: treat it like a `patch-diff.md` flag. Bases newer than the local RePoE copy are checked against every family of the stat, so on launch day a new class's bands may match the wrong family. | `node tools/spot-check.mjs` then `node tools/spot-check.mjs --downloads` | 15 min |
 | T+1h | **GGG capture #2.** GGG often adjusts the stat list in the first hour. Capture again and rebuild. If `patch-diff.md` changed since the review, re-read only the new lines. | capture as above, then `node tools/refresh.mjs --no-fetch` | 10 min |
 | T+1h | Run the tests. | `node tools/validate.mjs` and each `tools/test-*.mjs` | 1 min |
-| T+1h | **Commit the data.** | `git add assets/data-snapshot.json tools/item-classes.json` then `git commit -m "Refresh the snapshot for PoE2 1.0"` | 2 min |
+| T+1h | **Commit the data.** | `git add assets/data-snapshot.json tools/item-classes.json tools/hold-back.json` then `git commit -m "Refresh the snapshot for PoE2 1.0"` | 2 min |
 | T+1h | **Version and tag.** Bump `manifest.json` (minor for a patch-day data release). Push the tag; the workflow checks it against the manifest and attaches both zips to a GitHub Release. | edit `manifest.json`, commit, then `git tag vX.Y.Z` and `git push origin main vX.Y.Z` | 5 min |
 | T+1h | Check the release has `tierfill-chrome.zip` and `tierfill-firefox.zip`. | `gh release view vX.Y.Z` | 3 min |
 | T+1h | **Submit.** Copy `docs/submission-1.0-launch.md` to `docs/submission-X.Y.Z.md`, fill the version and notes, add the new changelog entry to `docs/submission-template.md` too, and follow its Chrome and Firefox steps. | — | 20 min |
@@ -76,10 +76,23 @@ them. Once a day until the hotfixes slow down:
 
 ## If something goes wrong
 
-- **A ladder is a source error and there's no time to fix it.** On the PoE2DB
-  path there's no way to hold back one stat yet. The options are to ship
-  anyway, delay the release, or fix the scrape. Choose based on how many users
-  the stat affects. A hold-back list is [#23](https://github.com/Sknoww/tierfill/issues/23).
+- **A ladder is a source error and there's no time to fix it.** Hold it back
+  so the rest of the release can ship. Add an entry to `tools/hold-back.json`
+  with the display text exactly as `patch-diff.md` shows it. Add `type` (a
+  token such as `ring`) to drop only the family ladder that has that type, and
+  leave it out to drop every family of the stat. Give a `reason`, file an issue
+  for the fix, and put its number in `issue`:
+
+  ```json
+  [{ "stat": "#% increased Exposure Effect", "type": "ring", "reason": "two ladders mixed into one", "issue": 12 }]
+  ```
+
+  Then run `node tools/refresh.mjs --no-fetch`. The build prints each ladder it
+  held back, and prints `hold-back entry matched nothing` for an entry with a
+  typo. `patch-diff.md` lists the entries under "Held back" and marks the
+  removals, and the lost-id and vanished-type gates skip them. Commit
+  `tools/hold-back.json` with the snapshot. Once the source is fixed, remove the
+  entry in the next release.
 - **The scraper stops on a page.** Check that page on PoE2DB. If it was renamed,
   update its slug in `tools/item-classes.json`. If it's empty, PoE2DB is still
   updating, so wait and retry.
