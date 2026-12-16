@@ -189,5 +189,3 @@ Demo video (free to view, no account needed): https://youtu.be/OHfvw7xyXPM
 
 - Listing copy didn't change other than the appended changelog and the
   permission justification.
-- Push tag `v1.4.0` before uploading, so the GitHub Release builds and attaches
-  both zips.
