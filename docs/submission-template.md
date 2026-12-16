@@ -40,6 +40,8 @@ v1.4.0
 • Works on the new trade site at pathofexile2.com/trade as well as
   pathofexile.com/trade2. Your browser may ask you to allow the new site after
   this update.
+• Result tier badges show again. The trade site moved GGG's tier label to the
+  end of each mod line, and the badges were looking for it at the start.
 
 v1.3.0
 • Updated for Path of Exile 2 1.0: every tier ladder rebuilt from the 1.0 game

@@ -97,6 +97,20 @@ const fracRolls = parseRolls(templateToRegex('Adds # to # Physical Damage to Att
 check('fractured rolls extracted (trailing suffix ignored) → [16,25]', fracRolls, [16, 25]);
 check('fractured 16/25 in [[12,19],[22,32]] → mid', rollQuality(fracRolls, [[12, 19], [22, 32]]), 'mid');
 
+// Current line layout on both pathofexile2.com/trade and trade2: the label and
+// bracket come AFTER the mod text, with no space. Exact textContent captured from a live result (2026-12-15).
+const NEW_SITE = '+86 to maximum LifeP4 [80—99]Robust (≥38)';
+check('new-site parseGggTier → P4', parseGggTier(NEW_SITE), { affix: 'P', tier: 4 });
+check('new-site parseGggRanges → [[80,99]]', parseGggRanges(NEW_SITE), [[80, 99]]);
+const newRolls = parseRolls(templateToRegex('# to maximum Life').exec(NEW_SITE));
+check('new-site rolls extracted before the label → [86]', newRolls, [86]);
+check('new-site 86 in [80,99] → low', rollQuality(newRolls, [[80, 99]]), 'low');
+// A unique's line has a bracket but no tier label: still no tier.
+check('new-site label-less unique line → null', parseGggTier('+60 to maximum Life[60—69]'), null);
+// Hybrid line: two labels; the first one is taken, as on trade2.
+check('new-site hybrid line → first label P2',
+  parseGggTier('+97 to maximum LifeP2 [80—99] + P6 [33—44]Stalwart (≥41) + Bully\'s (≥21)'), { affix: 'P', tier: 2 });
+
 // Inverted (sign-flipped) mod line — the result prints the opposite-polarity wording
 // ("reduced") and a positive roll against GGG's NEGATIVE band. The annotator matches
 // the inverted wording and flips the roll's sign before grading. Captured textContent.

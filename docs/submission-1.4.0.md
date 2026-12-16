@@ -14,6 +14,8 @@ v1.4.0
 • Works on the new trade site at pathofexile2.com/trade as well as
   pathofexile.com/trade2. Your browser may ask you to allow the new site after
   this update.
+• Result tier badges show again. The trade site moved GGG's tier label to the
+  end of each mod line, and the badges were looking for it at the start.
 
 v1.3.0
 • Updated for Path of Exile 2 1.0: every tier ladder rebuilt from the 1.0 game
@@ -95,6 +97,8 @@ What's new in 1.4.0
 • Works on the new trade site at pathofexile2.com/trade as well as
   pathofexile.com/trade2. Your browser may ask you to allow the new site after
   this update.
+• Result tier badges show again. The trade site moved GGG's tier label to the
+  end of each mod line, and the badges were looking for it at the start.
 ```
 
 ---
@@ -144,8 +148,9 @@ This version adds Grinding Gear Games' new Path of Exile 2 trade site,
 https://pathofexile2.com/trade, which uses the same page markup as the existing
 one. The manifest adds that host to content_scripts.matches
 (*://pathofexile2.com/trade/*) and web_accessible_resources.matches
-(*://pathofexile2.com/*). There is no other code or permission change, and still
-no network requests or API access.
+(*://pathofexile2.com/*). It also fixes result badges for the trade site's new
+mod-line layout. There is no other permission change, and still no network
+requests or API access.
 
 About account access: the trade site is operated by Grinding Gear Games and
 requires a free Path of Exile account to view. TierFill itself needs no account

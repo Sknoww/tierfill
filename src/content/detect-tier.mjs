@@ -80,11 +80,14 @@ export function detectFromText(entry, text) {
  * so result annotation uses these, not detectTier().
  * ────────────────────────────────────────────────────────────────────────── */
 
-// "P2 [20—24 to 33—36] Adds …" → { affix:'P', tier:2 }. The label sits at the
-// very start, immediately before the range bracket (that `[` requirement keeps
-// it from false-matching a mod that happens to start with a letter+digit).
+// "P2 [20—24 to 33—36] Adds …" → { affix:'P', tier:2 }. The label used to come
+// before the mod text; as of 2026-12-15 both trade2 and pathofexile2.com/trade
+// put it after, with no space ("+86 to maximum LifeP4 [80—99]Robust (≥38)"), so
+// it is found anywhere. The
+// uppercase letter and the `[` right after it keep it from false-matching mod
+// text, which never contains a bracket.
 export function parseGggTier(text) {
-  const m = /^\s*([A-Za-z])(\d+)\s*\[/.exec(text || '');
+  const m = /([A-Z])(\d+)\s*\[/.exec(text || '');
   if (!m) return null;
   return { affix: m[1].toUpperCase(), tier: parseInt(m[2], 10) };
 }
